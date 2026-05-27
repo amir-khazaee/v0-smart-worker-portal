@@ -49,11 +49,11 @@ export function Header() {
                     : "text-2xl text-white"
                 }`}
               >
-                پنجره هوشمند کارگر
+                پنجره هوشمند اعضا
               </h1>
               {!isTeenMode && (
                 <span className="text-sm text-white/70">
-                  سامانه یکپارچه خدمات کارگری
+                  سامانه یکپارچه خانه کارگر
                 </span>
               )}
             </div>

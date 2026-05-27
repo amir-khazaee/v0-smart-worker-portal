@@ -8,7 +8,6 @@ import {
   RefreshCw,
   FileText,
   Hotel,
-  Users,
   Award,
   Code,
   Brain,
@@ -19,6 +18,9 @@ import {
   Calendar,
   BadgeCheck,
   Ticket,
+  ShoppingCart,
+  Tag,
+  MapPin,
 } from "lucide-react"
 
 export function ServicesGrid() {
@@ -29,6 +31,46 @@ export function ServicesGrid() {
   }
 
   return <ElderlyServices />
+}
+
+// Shared service data for both modes
+const sharedServices = {
+  membership: {
+    title: "خدمات اداری اعضا",
+    subtitle: "سامانه سما",
+    items: [
+      { icon: UserPlus, title: "ثبت نام جدید" },
+      { icon: RefreshCw, title: "تمدید عضویت" },
+      { icon: IdCard, title: "کارت عضویت دیجیتال" },
+    ],
+  },
+  accommodation: {
+    title: "سامانه رزرواسیون استراحتگاه",
+    subtitle: "سامانه سرا",
+    items: [
+      { icon: Building2, title: "رزرو هتل/استراحتگاه" },
+      { icon: Ticket, title: "سهمیه کارگر" },
+      { icon: Percent, title: "تخفیف‌های ویژه" },
+    ],
+  },
+  education: {
+    title: "آموزش و توانمندسازی",
+    subtitle: "سامانه سدا",
+    items: [
+      { icon: UserPlus, title: "ثبت نام دوره‌ها" },
+      { icon: Calendar, title: "برنامه کلاس‌ها" },
+      { icon: BadgeCheck, title: "گواهینامه‌ها" },
+    ],
+  },
+  cooperative: {
+    title: "تعاونی اعضا",
+    subtitle: "",
+    items: [
+      { icon: Tag, title: "شبکه تخفیف" },
+      { icon: ShoppingCart, title: "خرید اقلام" },
+      { icon: MapPin, title: "لیست شعب امکان" },
+    ],
+  },
 }
 
 function TeenServices() {
@@ -45,29 +87,26 @@ function TeenServices() {
           خدمات <span className="text-primary neon-text">یکپارچه</span>
         </h2>
 
-        {/* Three Unified Service Blocks */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        {/* Four Unified Service Blocks */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {/* Block 1: Membership & Admin */}
           <div className="glass-card rounded-2xl p-6 hover:scale-[1.02] transition-all duration-300">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/50 flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-foreground" />
               </div>
-              <h3 className="text-lg font-bold">عضویت و خدمات اداری</h3>
+              <div>
+                <h3 className="text-lg font-bold">{sharedServices.membership.title}</h3>
+                <span className="text-xs text-muted-foreground">{sharedServices.membership.subtitle}</span>
+              </div>
             </div>
             <div className="space-y-3">
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <UserPlus className="w-5 h-5 text-primary" />
-                <span>ثبت نام جدید</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <RefreshCw className="w-5 h-5 text-primary" />
-                <span>تمدید عضویت</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <IdCard className="w-5 h-5 text-primary" />
-                <span>کارت عضویت دیجیتال</span>
-              </button>
+              {sharedServices.membership.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
+                  <item.icon className="w-5 h-5 text-primary" />
+                  <span>{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -78,23 +117,17 @@ function TeenServices() {
                 <Hotel className="w-6 h-6 text-foreground" />
               </div>
               <div>
-                <h3 className="text-lg font-bold">اسکان و گردشگری</h3>
-                <span className="text-xs text-muted-foreground">سامانه وسارا</span>
+                <h3 className="text-lg font-bold">{sharedServices.accommodation.title}</h3>
+                <span className="text-xs text-muted-foreground">{sharedServices.accommodation.subtitle}</span>
               </div>
             </div>
             <div className="space-y-3">
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <Building2 className="w-5 h-5 text-secondary" />
-                <span>رزرو هتل/استراحتگاه</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <Ticket className="w-5 h-5 text-secondary" />
-                <span>سهمیه کارگر</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <Percent className="w-5 h-5 text-secondary" />
-                <span>تخفیف‌های ویژه</span>
-              </button>
+              {sharedServices.accommodation.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
+                  <item.icon className="w-5 h-5 text-secondary" />
+                  <span>{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -105,23 +138,37 @@ function TeenServices() {
                 <GraduationCap className="w-6 h-6 text-foreground" />
               </div>
               <div>
-                <h3 className="text-lg font-bold">آموزش و توانمندسازی</h3>
-                <span className="text-xs text-muted-foreground">سامانه صدا</span>
+                <h3 className="text-lg font-bold">{sharedServices.education.title}</h3>
+                <span className="text-xs text-muted-foreground">{sharedServices.education.subtitle}</span>
               </div>
             </div>
             <div className="space-y-3">
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <UserPlus className="w-5 h-5 text-accent" />
-                <span>ثبت نام دوره‌ها</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <Calendar className="w-5 h-5 text-accent" />
-                <span>برنامه کلاس‌ها</span>
-              </button>
-              <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
-                <BadgeCheck className="w-5 h-5 text-accent" />
-                <span>گواهینامه‌ها</span>
-              </button>
+              {sharedServices.education.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
+                  <item.icon className="w-5 h-5 text-accent" />
+                  <span>{item.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Block 4: Cooperative */}
+          <div className="glass-card rounded-2xl p-6 hover:scale-[1.02] transition-all duration-300">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#f97316] to-[#f97316]/50 flex items-center justify-center">
+                <ShoppingCart className="w-6 h-6 text-foreground" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold">{sharedServices.cooperative.title}</h3>
+              </div>
+            </div>
+            <div className="space-y-3">
+              {sharedServices.cooperative.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors text-right">
+                  <item.icon className="w-5 h-5 text-[#f97316]" />
+                  <span>{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -175,106 +222,103 @@ function ElderlyServices() {
           خدمات یکپارچه
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {/* Block 1: Membership & Admin Services */}
           <div className="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
+            <div className="flex flex-col items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
               <div className="w-20 h-20 rounded-2xl bg-[#1a365d] flex items-center justify-center">
                 <CreditCard className="w-10 h-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-[#1a365d]">
-                عضویت و خدمات اداری
-              </h3>
+              <div className="text-center">
+                <h3 className="text-xl font-bold text-[#1a365d]">
+                  {sharedServices.membership.title}
+                </h3>
+                <span className="text-lg text-gray-500">{sharedServices.membership.subtitle}</span>
+              </div>
             </div>
             <div className="space-y-4">
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#1a365d]/5 border-2 border-gray-200 hover:border-[#1a365d]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#1a365d]/10 flex items-center justify-center shrink-0">
-                  <UserPlus className="w-7 h-7 text-[#1a365d]" />
-                </div>
-                <span className="text-xl font-semibold text-[#1a365d]">ثبت نام جدید</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#1a365d]/5 border-2 border-gray-200 hover:border-[#1a365d]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#1a365d]/10 flex items-center justify-center shrink-0">
-                  <RefreshCw className="w-7 h-7 text-[#1a365d]" />
-                </div>
-                <span className="text-xl font-semibold text-[#1a365d]">تمدید عضویت</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#1a365d]/5 border-2 border-gray-200 hover:border-[#1a365d]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#1a365d]/10 flex items-center justify-center shrink-0">
-                  <IdCard className="w-7 h-7 text-[#1a365d]" />
-                </div>
-                <span className="text-xl font-semibold text-[#1a365d]">کارت عضویت دیجیتال</span>
-              </button>
+              {sharedServices.membership.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-[#1a365d]/5 border-2 border-gray-200 hover:border-[#1a365d]/30 transition-all text-right min-h-[60px]">
+                  <div className="w-12 h-12 rounded-xl bg-[#1a365d]/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-6 h-6 text-[#1a365d]" />
+                  </div>
+                  <span className="text-lg font-semibold text-[#1a365d]">{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Block 2: Accommodation & Tourism (Whsaraa) */}
+          {/* Block 2: Accommodation & Tourism (Sara) */}
           <div className="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
+            <div className="flex flex-col items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
               <div className="w-20 h-20 rounded-2xl bg-[#166534] flex items-center justify-center">
                 <Hotel className="w-10 h-10 text-white" />
               </div>
-              <div>
-                <h3 className="text-2xl font-bold text-[#166534]">
-                  اسکان و گردشگری
+              <div className="text-center">
+                <h3 className="text-xl font-bold text-[#166534]">
+                  {sharedServices.accommodation.title}
                 </h3>
-                <span className="text-lg text-gray-500">سامانه وسارا</span>
+                <span className="text-lg text-gray-500">{sharedServices.accommodation.subtitle}</span>
               </div>
             </div>
             <div className="space-y-4">
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#166534]/5 border-2 border-gray-200 hover:border-[#166534]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#166534]/10 flex items-center justify-center shrink-0">
-                  <Building2 className="w-7 h-7 text-[#166534]" />
-                </div>
-                <span className="text-xl font-semibold text-[#166534]">رزرو هتل/استراحتگاه</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#166534]/5 border-2 border-gray-200 hover:border-[#166534]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#166534]/10 flex items-center justify-center shrink-0">
-                  <Ticket className="w-7 h-7 text-[#166534]" />
-                </div>
-                <span className="text-xl font-semibold text-[#166534]">سهمیه کارگر</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#166534]/5 border-2 border-gray-200 hover:border-[#166534]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#166534]/10 flex items-center justify-center shrink-0">
-                  <Percent className="w-7 h-7 text-[#166534]" />
-                </div>
-                <span className="text-xl font-semibold text-[#166534]">تخفیف‌های ویژه</span>
-              </button>
+              {sharedServices.accommodation.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-[#166534]/5 border-2 border-gray-200 hover:border-[#166534]/30 transition-all text-right min-h-[60px]">
+                  <div className="w-12 h-12 rounded-xl bg-[#166534]/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-6 h-6 text-[#166534]" />
+                  </div>
+                  <span className="text-lg font-semibold text-[#166534]">{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Block 3: Education & Empowerment (Sada) */}
+          {/* Block 3: Education & Empowerment (Seda) */}
           <div className="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-            <div className="flex items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
+            <div className="flex flex-col items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
               <div className="w-20 h-20 rounded-2xl bg-[#7c3aed] flex items-center justify-center">
                 <GraduationCap className="w-10 h-10 text-white" />
               </div>
-              <div>
-                <h3 className="text-2xl font-bold text-[#7c3aed]">
-                  آموزش و توانمندسازی
+              <div className="text-center">
+                <h3 className="text-xl font-bold text-[#7c3aed]">
+                  {sharedServices.education.title}
                 </h3>
-                <span className="text-lg text-gray-500">سامانه صدا</span>
+                <span className="text-lg text-gray-500">{sharedServices.education.subtitle}</span>
               </div>
             </div>
             <div className="space-y-4">
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#7c3aed]/5 border-2 border-gray-200 hover:border-[#7c3aed]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#7c3aed]/10 flex items-center justify-center shrink-0">
-                  <UserPlus className="w-7 h-7 text-[#7c3aed]" />
-                </div>
-                <span className="text-xl font-semibold text-[#7c3aed]">ثبت نام دوره‌ها</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#7c3aed]/5 border-2 border-gray-200 hover:border-[#7c3aed]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#7c3aed]/10 flex items-center justify-center shrink-0">
-                  <Calendar className="w-7 h-7 text-[#7c3aed]" />
-                </div>
-                <span className="text-xl font-semibold text-[#7c3aed]">برنامه کلاس‌ها</span>
-              </button>
-              <button className="w-full flex items-center gap-4 p-5 rounded-2xl bg-gray-50 hover:bg-[#7c3aed]/5 border-2 border-gray-200 hover:border-[#7c3aed]/30 transition-all text-right min-h-[70px]">
-                <div className="w-14 h-14 rounded-xl bg-[#7c3aed]/10 flex items-center justify-center shrink-0">
-                  <BadgeCheck className="w-7 h-7 text-[#7c3aed]" />
-                </div>
-                <span className="text-xl font-semibold text-[#7c3aed]">گواهینامه‌ها</span>
-              </button>
+              {sharedServices.education.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-[#7c3aed]/5 border-2 border-gray-200 hover:border-[#7c3aed]/30 transition-all text-right min-h-[60px]">
+                  <div className="w-12 h-12 rounded-xl bg-[#7c3aed]/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-6 h-6 text-[#7c3aed]" />
+                  </div>
+                  <span className="text-lg font-semibold text-[#7c3aed]">{item.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Block 4: Cooperative */}
+          <div className="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex flex-col items-center gap-4 mb-8 pb-6 border-b-2 border-gray-100">
+              <div className="w-20 h-20 rounded-2xl bg-[#ea580c] flex items-center justify-center">
+                <ShoppingCart className="w-10 h-10 text-white" />
+              </div>
+              <div className="text-center">
+                <h3 className="text-xl font-bold text-[#ea580c]">
+                  {sharedServices.cooperative.title}
+                </h3>
+              </div>
+            </div>
+            <div className="space-y-4">
+              {sharedServices.cooperative.items.map((item, index) => (
+                <button key={index} className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-[#ea580c]/5 border-2 border-gray-200 hover:border-[#ea580c]/30 transition-all text-right min-h-[60px]">
+                  <div className="w-12 h-12 rounded-xl bg-[#ea580c]/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-6 h-6 text-[#ea580c]" />
+                  </div>
+                  <span className="text-lg font-semibold text-[#ea580c]">{item.title}</span>
+                </button>
+              ))}
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useMode } from "./mode-context"
-import { Sparkles, Rocket, Search, Mic, Shield } from "lucide-react"
+import { Sparkles, Rocket, Search, Mic } from "lucide-react"
 
 export function HeroSection() {
   const { isTeenMode } = useMode()
@@ -28,7 +28,7 @@ function TeenHero() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 mb-6">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">سامانه صدا</span>
+            <span className="text-sm font-medium text-primary">سامانه سدا</span>
           </div>
 
           {/* Main heading */}
@@ -82,11 +82,7 @@ function ElderlyHero() {
     <section className="py-12 md:py-16 bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto text-center">
-          {/* Official Badge */}
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#1a365d]/10 border-2 border-[#1a365d]/20 mb-8">
-            <Shield className="w-6 h-6 text-[#1a365d]" />
-            <span className="text-lg font-semibold text-[#1a365d]">سامانه رسمی وزارت کار</span>
-          </div>
+
 
           {/* Welcome message */}
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-relaxed text-[#1a365d]">
