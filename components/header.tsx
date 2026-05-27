@@ -8,34 +8,23 @@ export function Header() {
   const { isTeenMode } = useMode()
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isTeenMode
-          ? "bg-background/80 backdrop-blur-xl border-b border-border"
-          : "bg-[#1a365d] shadow-lg"
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-border shadow-sm">
       <div className="container mx-auto px-4">
         <div
           className={`flex items-center justify-between ${
-            isTeenMode ? "h-16" : "h-24"
+            isTeenMode ? "h-16" : "h-20"
           }`}
         >
           {/* Logo */}
           <div className="flex items-center gap-3">
-            {/* Stylized W Logo */}
             <div
-              className={`flex items-center justify-center rounded-xl font-bold ${
-                isTeenMode
-                  ? "w-10 h-10 bg-primary/20 neon-glow"
-                  : "w-16 h-16 bg-white/10 border-2 border-white/30"
+              className={`flex items-center justify-center rounded-xl bg-primary font-bold ${
+                isTeenMode ? "w-10 h-10" : "w-14 h-14"
               }`}
             >
               <span
-                className={`${
-                  isTeenMode
-                    ? "text-xl text-primary neon-text"
-                    : "text-3xl text-white"
+                className={`text-primary-foreground ${
+                  isTeenMode ? "text-xl" : "text-2xl"
                 }`}
               >
                 W
@@ -43,54 +32,47 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <h1
-                className={`font-bold leading-tight ${
-                  isTeenMode 
-                    ? "text-lg text-foreground" 
-                    : "text-2xl text-white"
+                className={`font-bold leading-tight text-foreground ${
+                  isTeenMode ? "text-lg" : "text-xl"
                 }`}
               >
                 پنجره هوشمند اعضا
               </h1>
-              {!isTeenMode && (
-                <span className="text-sm text-white/70">
-                  سامانه یکپارچه خانه کارگر
-                </span>
-              )}
+              <span
+                className={`text-muted-foreground ${
+                  isTeenMode ? "text-xs" : "text-sm"
+                }`}
+              >
+                سامانه یکپارچه خانه کارگر
+              </span>
             </div>
-          </div>
-
-          {/* Mode Toggle */}
-          <div className="hidden md:block">
-            <ModeToggle />
           </div>
 
           {/* Profile */}
           <div className="flex items-center gap-3">
             <div
-              className={`flex items-center justify-center rounded-full ${
-                isTeenMode
-                  ? "w-10 h-10 border-2 border-primary/50 bg-muted"
-                  : "w-14 h-14 border-2 border-white/50 bg-white/10"
+              className={`flex items-center justify-center rounded-full border-2 border-border bg-muted ${
+                isTeenMode ? "w-10 h-10" : "w-12 h-12"
               }`}
             >
               <User
-                className={
-                  isTeenMode 
-                    ? "w-5 h-5 text-muted-foreground" 
-                    : "w-7 h-7 text-white"
-                }
+                className={`text-muted-foreground ${
+                  isTeenMode ? "w-5 h-5" : "w-6 h-6"
+                }`}
               />
             </div>
-            {!isTeenMode && (
-              <span className="hidden lg:block text-lg text-white font-medium">
-                ورود / ثبت‌نام
-              </span>
-            )}
+            <span
+              className={`hidden lg:block font-medium text-foreground ${
+                isTeenMode ? "text-sm" : "text-base"
+              }`}
+            >
+              ورود / ثبت‌نام
+            </span>
           </div>
         </div>
 
-        {/* Mobile Mode Toggle */}
-        <div className={`md:hidden pb-4 flex justify-center ${!isTeenMode ? "bg-[#1a365d]" : ""}`}>
+        {/* Centered Mode Toggle */}
+        <div className="flex justify-center pb-4">
           <ModeToggle />
         </div>
       </div>
