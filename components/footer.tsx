@@ -1,7 +1,7 @@
 "use client"
 
 import { useMode } from "./mode-context"
-import { Phone, MessageCircle, Mail, Clock, Heart } from "lucide-react"
+import { Phone, MessageCircle, Mail, Clock, Heart, Shield, Headphones } from "lucide-react"
 
 export function Footer() {
   const { isTeenMode } = useMode()
@@ -11,27 +11,25 @@ export function Footer() {
       className={`border-t transition-all duration-300 ${
         isTeenMode
           ? "bg-muted/30 border-border py-8"
-          : "bg-card border-border py-12"
+          : "bg-[#1a365d] py-16"
       }`}
     >
       <div className="container mx-auto px-4">
         {/* Support Info */}
         <div
           className={`text-center ${
-            isTeenMode ? "mb-6" : "mb-10"
+            isTeenMode ? "mb-6" : "mb-12"
           }`}
         >
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Clock
-              className={`${
-                isTeenMode
-                  ? "w-5 h-5 text-primary"
-                  : "w-8 h-8 text-primary"
-              }`}
-            />
+          <div className="flex items-center justify-center gap-3 mb-6">
+            {isTeenMode ? (
+              <Clock className="w-5 h-5 text-primary" />
+            ) : (
+              <Headphones className="w-12 h-12 text-white" />
+            )}
             <h3
               className={`font-bold ${
-                isTeenMode ? "text-lg" : "text-2xl"
+                isTeenMode ? "text-lg text-foreground" : "text-3xl text-white"
               }`}
             >
               پشتیبانی تلفنی ۲۴ ساعته
@@ -41,41 +39,41 @@ export function Footer() {
           {/* Phone Numbers */}
           <div
             className={`flex flex-col sm:flex-row items-center justify-center ${
-              isTeenMode ? "gap-4" : "gap-8"
+              isTeenMode ? "gap-4" : "gap-8 md:gap-12"
             }`}
           >
             <a
               href="tel:02112345678"
-              className={`flex items-center gap-3 ${
+              className={`flex items-center gap-4 ${
                 isTeenMode
-                  ? "text-lg hover:text-primary"
-                  : "text-3xl md:text-4xl font-bold text-primary hover:underline"
-              } transition-colors`}
+                  ? "text-lg hover:text-primary transition-colors"
+                  : "text-4xl md:text-5xl font-bold text-white hover:text-white/80 transition-colors bg-white/10 px-8 py-4 rounded-2xl"
+              }`}
               dir="ltr"
             >
               <Phone
-                className={isTeenMode ? "w-5 h-5" : "w-8 h-8"}
+                className={isTeenMode ? "w-5 h-5" : "w-10 h-10"}
               />
               ۰۲۱-۱۲۳۴۵۶۷۸
             </a>
             <span
               className={`hidden sm:block ${
-                isTeenMode ? "text-muted-foreground" : "text-2xl text-muted-foreground"
+                isTeenMode ? "text-muted-foreground" : "text-3xl text-white/50"
               }`}
             >
               |
             </span>
             <a
               href="tel:02187654321"
-              className={`flex items-center gap-3 ${
+              className={`flex items-center gap-4 ${
                 isTeenMode
-                  ? "text-lg hover:text-primary"
-                  : "text-3xl md:text-4xl font-bold text-primary hover:underline"
-              } transition-colors`}
+                  ? "text-lg hover:text-primary transition-colors"
+                  : "text-4xl md:text-5xl font-bold text-white hover:text-white/80 transition-colors bg-white/10 px-8 py-4 rounded-2xl"
+              }`}
               dir="ltr"
             >
               <Phone
-                className={isTeenMode ? "w-5 h-5" : "w-8 h-8"}
+                className={isTeenMode ? "w-5 h-5" : "w-10 h-10"}
               />
               ۰۲۱-۸۷۶۵۴۳۲۱
             </a>
@@ -141,22 +139,34 @@ export function Footer() {
           </div>
         )}
 
+        {/* Elderly mode official footer */}
+        {!isTeenMode && (
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 mb-8 pt-8 border-t border-white/20">
+            <div className="flex items-center gap-3 text-white/80">
+              <Shield className="w-8 h-8" />
+              <span className="text-xl">سامانه رسمی وزارت تعاون، کار و رفاه اجتماعی</span>
+            </div>
+          </div>
+        )}
+
         {/* Copyright */}
         <div
-          className={`text-center pt-6 border-t border-border ${
-            isTeenMode ? "text-sm" : "text-lg"
-          } text-muted-foreground`}
+          className={`text-center pt-6 border-t ${
+            isTeenMode 
+              ? "text-sm text-muted-foreground border-border" 
+              : "text-xl text-white/70 border-white/20"
+          }`}
         >
           <p className="flex items-center justify-center gap-2">
             ساخته شده با
             <Heart
               className={`${
                 isTeenMode ? "w-4 h-4" : "w-6 h-6"
-              } text-destructive fill-destructive`}
+              } text-red-500 fill-red-500`}
             />
             برای کارگران ایران
           </p>
-          <p className="mt-2">© ۱۴۰۵ - پنجره هوشمند کارگر</p>
+          <p className="mt-3">© ۱۴۰۵ - پنجره هوشمند کارگر</p>
         </div>
       </div>
     </footer>
