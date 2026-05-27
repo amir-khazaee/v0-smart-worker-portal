@@ -1,6 +1,5 @@
 "use client"
 
-import { useMode } from "./mode-context"
 import {
   CreditCard,
   Hotel,
@@ -18,9 +17,9 @@ import {
   MapPin,
 } from "lucide-react"
 
-// Shared service data for both modes
 const services = [
   {
+    id: "sama",
     title: "خدمات اداری اعضا",
     subtitle: "سامانه سما",
     icon: CreditCard,
@@ -32,6 +31,7 @@ const services = [
     ],
   },
   {
+    id: "sara",
     title: "سامانه رزرواسیون استراحتگاه",
     subtitle: "سامانه سرا",
     icon: Hotel,
@@ -43,6 +43,7 @@ const services = [
     ],
   },
   {
+    id: "sada",
     title: "آموزش و توانمندسازی",
     subtitle: "سامانه سدا",
     icon: GraduationCap,
@@ -54,6 +55,7 @@ const services = [
     ],
   },
   {
+    id: "coop",
     title: "تعاونی اعضا",
     subtitle: null,
     icon: ShoppingCart,
@@ -67,112 +69,68 @@ const services = [
 ]
 
 export function ServicesGrid() {
-  const { isTeenMode } = useMode()
-
   return (
-    <section className={`${isTeenMode ? "py-8" : "py-12"}`}>
-      <div className="container mx-auto px-4">
-        <h2
-          className={`font-bold text-center mb-8 text-foreground ${
-            isTeenMode ? "text-xl" : "text-2xl md:text-3xl"
-          }`}
-        >
-          خدمات یکپارچه
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className={`service-card bg-white border-2 border-gray-200 rounded-2xl shadow-sm hover:shadow-lg ${
-                isTeenMode ? "p-5" : "p-6"
-              }`}
-            >
-              {/* Card Header */}
+    <div className="space-y-4">
+      <h3 className="text-sm font-semibold text-muted-foreground">
+        همه خدمات
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {services.map((service) => (
+          <div
+            key={service.id}
+            className="group bg-white border border-border rounded-2xl p-5 hover:shadow-lg hover:border-primary/20 transition-all"
+          >
+            {/* Card Header */}
+            <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border/50">
               <div
-                className={`flex flex-col items-center gap-3 pb-4 border-b border-gray-100 ${
-                  isTeenMode ? "mb-4" : "mb-5"
-                }`}
+                className="flex items-center justify-center w-12 h-12 rounded-xl shadow-sm"
+                style={{ backgroundColor: service.color }}
               >
-                <div
-                  className={`flex items-center justify-center rounded-xl ${
-                    isTeenMode ? "w-14 h-14" : "w-16 h-16"
-                  }`}
-                  style={{ backgroundColor: service.color }}
-                >
-                  <service.icon
-                    className={`text-white ${
-                      isTeenMode ? "w-7 h-7" : "w-8 h-8"
-                    }`}
-                  />
-                </div>
-                <div className="text-center">
-                  <h3
-                    className={`font-bold ${
-                      isTeenMode ? "text-base" : "text-lg"
-                    }`}
-                    style={{ color: service.color }}
-                  >
-                    {service.title}
-                  </h3>
-                  {service.subtitle && (
-                    <span
-                      className={`text-muted-foreground ${
-                        isTeenMode ? "text-xs" : "text-sm"
-                      }`}
-                    >
-                      {service.subtitle}
-                    </span>
-                  )}
-                </div>
+                <service.icon className="w-6 h-6 text-white" />
               </div>
-
-              {/* Action Buttons */}
-              <div className="space-y-3">
-                {service.items.map((item, itemIndex) => (
-                  <button
-                    key={itemIndex}
-                    className={`w-full flex items-center gap-3 rounded-xl bg-gray-50 hover:bg-opacity-10 border border-gray-200 hover:border-opacity-30 transition-all text-right ${
-                      isTeenMode ? "p-3" : "p-3.5"
-                    }`}
-                    style={{
-                      ["--hover-bg" as string]: service.color,
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = `${service.color}10`
-                      e.currentTarget.style.borderColor = `${service.color}50`
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = ""
-                      e.currentTarget.style.borderColor = ""
-                    }}
-                  >
-                    <div
-                      className={`flex items-center justify-center rounded-lg shrink-0 ${
-                        isTeenMode ? "w-9 h-9" : "w-10 h-10"
-                      }`}
-                      style={{ backgroundColor: `${service.color}15` }}
-                    >
-                      <item.icon
-                        className={`${isTeenMode ? "w-4 h-4" : "w-5 h-5"}`}
-                        style={{ color: service.color }}
-                      />
-                    </div>
-                    <span
-                      className={`font-medium ${
-                        isTeenMode ? "text-sm" : "text-base"
-                      }`}
-                      style={{ color: service.color }}
-                    >
-                      {item.title}
-                    </span>
-                  </button>
-                ))}
+              <div>
+                <h4
+                  className="font-bold text-sm"
+                  style={{ color: service.color }}
+                >
+                  {service.title}
+                </h4>
+                {service.subtitle && (
+                  <span className="text-xs text-muted-foreground">
+                    {service.subtitle}
+                  </span>
+                )}
               </div>
             </div>
-          ))}
-        </div>
+
+            {/* Sub-services as pills */}
+            <div className="flex flex-wrap gap-2">
+              {service.items.map((item, index) => (
+                <button
+                  key={index}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all hover:scale-105"
+                  style={{
+                    backgroundColor: `${service.color}08`,
+                    borderColor: `${service.color}20`,
+                    color: service.color,
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = `${service.color}15`
+                    e.currentTarget.style.borderColor = `${service.color}40`
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = `${service.color}08`
+                    e.currentTarget.style.borderColor = `${service.color}20`
+                  }}
+                >
+                  <item.icon className="w-3 h-3" />
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
   )
 }
