@@ -22,7 +22,7 @@ export function ModeToggle() {
               : "px-6 py-4 text-lg text-white/70 hover:text-white"
           }`}
         >
-          نسخه نوجوانان
+          نسخه اعضا
         </button>
         <button
           onClick={() => setMode("elderly")}
