@@ -6,46 +6,34 @@ export function ModeToggle() {
   const { mode, setMode, isTeenMode } = useMode()
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center">
       <div
-        className={`relative flex rounded-full p-1 ${
+        className={`relative flex rounded-xl overflow-hidden ${
           isTeenMode
             ? "bg-muted/50 border border-border"
-            : "bg-muted border-2 border-primary/20"
+            : "bg-white/10 border-2 border-white/30"
         }`}
       >
         <button
           onClick={() => setMode("teen")}
-          className={`relative z-10 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+          className={`relative z-10 font-semibold transition-all duration-300 ${
             isTeenMode
-              ? "text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground"
-          } ${isTeenMode ? "" : "text-lg px-6 py-3"}`}
+              ? "px-5 py-2.5 text-sm bg-primary text-primary-foreground"
+              : "px-6 py-4 text-lg text-white/70 hover:text-white"
+          }`}
         >
           نسخه نوجوانان
         </button>
         <button
           onClick={() => setMode("elderly")}
-          className={`relative z-10 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+          className={`relative z-10 font-semibold transition-all duration-300 ${
             !isTeenMode
-              ? "text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground"
-          } ${!isTeenMode ? "text-lg px-6 py-3" : ""}`}
+              ? "px-6 py-4 text-lg bg-white text-[#1a365d]"
+              : "px-5 py-2.5 text-sm text-muted-foreground hover:text-foreground"
+          }`}
         >
           نسخه پیشکسوتان
         </button>
-        <div
-          className={`absolute top-1 bottom-1 rounded-full transition-all duration-300 ease-out ${
-            isTeenMode
-              ? "bg-primary neon-glow"
-              : "bg-primary shadow-lg"
-          }`}
-          style={{
-            width: isTeenMode ? "calc(50% - 4px)" : "calc(50% - 4px)",
-            right: isTeenMode ? "auto" : "4px",
-            left: isTeenMode ? "4px" : "auto",
-          }}
-        />
       </div>
     </div>
   )
